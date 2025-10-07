@@ -2,6 +2,7 @@
 // Each node will store a string as its data
 #include <iostream>
 #include <string>
+#include <queue>
 using namespace std;
 
 
@@ -18,6 +19,7 @@ struct BinaryTreeNode {
 };
 
 void inorder(BinaryTreeNode* root);
+void preorder(BinaryTreeNode* root);
 
 int main(){
     return 0;
@@ -34,4 +36,11 @@ void inorder(BinaryTreeNode* root) {
     inorder(root->right);
 }
 
-
+void preorderTraversal(BinaryTreeNode* root) {
+    if (root == nullptr) {
+        return;
+    }
+    cout << root->data << " ";
+    preorderTraversal(root->left);
+    preorderTraversal(root->right);
+}
