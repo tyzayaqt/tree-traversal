@@ -19,7 +19,9 @@ struct BinaryTreeNode {
 };
 
 void inorder(BinaryTreeNode* root);
-void preorder(BinaryTreeNode* root);
+void preorderTraversal(BinaryTreeNode* root);
+void postorderTraversal(BinaryTreeNode* root);
+
 
 int main(){
     return 0;
@@ -43,4 +45,12 @@ void preorderTraversal(BinaryTreeNode* root) {
     cout << root->data << " ";
     preorderTraversal(root->left);
     preorderTraversal(root->right);
+}
+
+
+void postorderTraversal(BinaryTreeNode* root) {
+    if (root == nullptr) return;
+    postorderTraversal(root->left);
+    postorderTraversal(root->right);
+    cout << root->data << " ";
 }
